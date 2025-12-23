@@ -1,0 +1,505 @@
+[
+    {
+        "id": "be1d548229a9fb34",
+        "type": "tab",
+        "label": "Поток 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d0ef4b9a76cbad33",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/add",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "85e8a555f948d8cb"
+            ]
+        ]
+    },
+    {
+        "id": "bd47d6898a076af7",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/subtract",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 140,
+        "wires": [
+            [
+                "d587d47a74807961"
+            ]
+        ]
+    },
+    {
+        "id": "0424d86733908456",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/multiply",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 180,
+        "wires": [
+            [
+                "3829b63bbcf72acd"
+            ]
+        ]
+    },
+    {
+        "id": "84bb80dbd2108a2f",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/divide",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 240,
+        "wires": [
+            [
+                "ea9d5d7a1429f079"
+            ]
+        ]
+    },
+    {
+        "id": "ea9d5d7a1429f079",
+        "type": "switch",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "neq",
+                "v": "0",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 390,
+        "y": 240,
+        "wires": [
+            [
+                "e912f5ccb409416d"
+            ],
+            [
+                "9302ee2ef919df20"
+            ]
+        ]
+    },
+    {
+        "id": "85e8a555f948d8cb",
+        "type": "change",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload.a) + $number(payload.b)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 60,
+        "wires": [
+            [
+                "2b531c16424e48ae"
+            ]
+        ]
+    },
+    {
+        "id": "d587d47a74807961",
+        "type": "change",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload.a) - $number(payload.b)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 610,
+        "y": 120,
+        "wires": [
+            [
+                "03b2b2902e5d4666",
+                "9843f4d5284d7fb4"
+            ]
+        ]
+    },
+    {
+        "id": "3829b63bbcf72acd",
+        "type": "change",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload.a) * $number(payload.b)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 180,
+        "wires": [
+            [
+                "0e3bf0c0159ead8e"
+            ]
+        ]
+    },
+    {
+        "id": "e912f5ccb409416d",
+        "type": "change",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload.a) / $number(payload.b)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 240,
+        "wires": [
+            [
+                "ba4947308bcea3b5"
+            ]
+        ]
+    },
+    {
+        "id": "2b531c16424e48ae",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 850,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "03b2b2902e5d4666",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1030,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "0e3bf0c0159ead8e",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 830,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ba4947308bcea3b5",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 830,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "9302ee2ef919df20",
+        "type": "change",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload.a) / $number(payload.b)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 610,
+        "y": 280,
+        "wires": [
+            [
+                "ba4947308bcea3b5"
+            ]
+        ]
+    },
+    {
+        "id": "599a7e1c3af3545d",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/sin",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 340,
+        "wires": [
+            [
+                "4378936cc4ff86d5"
+            ]
+        ]
+    },
+    {
+        "id": "e5da0915a2f1bc3a",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/cos",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 400,
+        "wires": [
+            [
+                "8964c933be4acba3"
+            ]
+        ]
+    },
+    {
+        "id": "39e3976cecc69a8f",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/tan",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 440,
+        "wires": [
+            [
+                "8e1983fd6982970b"
+            ]
+        ]
+    },
+    {
+        "id": "082b38cb0303a46b",
+        "type": "http in",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "url": "/calculator/sqrt",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 500,
+        "wires": [
+            [
+                "b40a342fbf0a66eb"
+            ]
+        ]
+    },
+    {
+        "id": "8e1983fd6982970b",
+        "type": "function",
+        "z": "be1d548229a9fb34",
+        "name": "function 1",
+        "func": "let x = Number(msg.payload.a);\nif (isNaN(x)) {\n    msg.payload = \"Error: not a number\";\n} else {\n    let radians = x * Math.PI / 180;\n    let cosVal = Math.cos(radians);\n\n    if (Math.abs(cosVal) < 1e-10) {\n        msg.payload = \"Error: tangent undefined at this angle\";\n    } else {\n        let tanVal = Math.tan(radians);\n        msg.payload = Math.abs(tanVal) < 1e-10 ? 0 : tanVal;\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 440,
+        "wires": [
+            [
+                "604a8c129650f7b7"
+            ]
+        ]
+    },
+    {
+        "id": "b40a342fbf0a66eb",
+        "type": "function",
+        "z": "be1d548229a9fb34",
+        "name": "function 2",
+        "func": "const x = Number(msg.payload.x) || 0;\n\nif (x < 0) {\n    msg.payload = \"Error: Cannot calculate sqrt of negative number\";\n} else {\n    const result = Math.sqrt(x);\n    msg.payload = result.toString();\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 500,
+        "wires": [
+            [
+                "f96bd6e73ee6a1e6"
+            ]
+        ]
+    },
+    {
+        "id": "94f9156324dc60b5",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "eacd01def6d4e443",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "604a8c129650f7b7",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "f96bd6e73ee6a1e6",
+        "type": "http response",
+        "z": "be1d548229a9fb34",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 690,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "4378936cc4ff86d5",
+        "type": "function",
+        "z": "be1d548229a9fb34",
+        "name": "function 3",
+        "func": "let x = Number(msg.payload.a);\nif (isNaN(x)) {\n    msg.payload = \"Error: not a number\";\n} else {\n    let radians = x * Math.PI / 180;\n    let result = Math.sin(radians);\n\n    msg.payload = Math.abs(result) < 1e-10 ? 0 : result;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 340,
+        "wires": [
+            [
+                "94f9156324dc60b5"
+            ]
+        ]
+    },
+    {
+        "id": "8964c933be4acba3",
+        "type": "function",
+        "z": "be1d548229a9fb34",
+        "name": "function 4",
+        "func": "let x = Number(msg.payload.a);\nif (isNaN(x)) {\n    msg.payload = \"Error: not a number\";\n} else {\n    let radians = x * Math.PI / 180;\n    let result = Math.cos(radians);\n    msg.payload = Math.abs(result) < 1e-10 ? 0 : result;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 400,
+        "wires": [
+            [
+                "eacd01def6d4e443"
+            ]
+        ]
+    },
+    {
+        "id": "9843f4d5284d7fb4",
+        "type": "debug",
+        "z": "be1d548229a9fb34",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 80,
+        "wires": []
+    }
+]
